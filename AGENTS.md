@@ -25,3 +25,4 @@ Run from the repo root:
 - Textos de la interfaz en strings.xml, nunca escritos directamente en el código.
 - No añadir dependencias sin pedirlo antes.
 - Los cambios deben hacerse en pasos pequeños, con un commit por paso.
+- No ejecutes builds (assembleDebug, gradlew) ni hagas commits: las pruebas y los commits los hace la autora. Al terminar una tarea, avisa, di qué RF y PA cubre y cómo probarlo.
