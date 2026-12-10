@@ -7,15 +7,16 @@ Autor: María Buceta · Versión: 1.1 · Fecha: 10/12/2026
 | 1.0     | 07/12/2026 | Primera versión                                                                                                                          |
 | 1.1     | 10/12/2026   | Adaptada a la guía: IDs de requisitos, pantallas y pruebas; alcance; validaciones; arquitectura; alta en pantalla propia; perfil con nombre y edad obligatorios; decisiones abiertas cerradas |
 
+| 1.2     | 10/12/2026   | Tras los comentarios del profesor: listas cerradas como `string-array`; RF-07 y RF-08 pasan a opcionales; estadísticas con la biblioteca vacía |
+
 ## 1. Descripción
 
 GameShelf es una app Android para llevar la biblioteca personal de videojuegos: qué juegos tienes, en qué estado están, qué valoración les das y qué géneros pesan más en tu colección. Está pensada para una persona que quiere verlo todo en un solo sitio, desde el móvil y sin conexión a Internet.
 
 ## 2. Alcance
 
-- Imprescindible: RF-01 a RF-09.
-- Opcional: ninguno.
-- Fuera del alcance: editar un juego ya guardado, cuentas de usuario, sincronización o cualquier acceso a Internet, imágenes o portadas de los juegos, búsqueda por texto, exportar o importar ficheros, guardar el filtro entre sesiones, tests automáticos nuevos.
+- Imprescindible: RF-01 a RF-06 y RF-09.
+- Opcional: RF-07 y RF-08 (filtro y orden). Si no se implementan, se quitan de P-01 los chips del filtro y el menú de ordenar, y la lista se muestra ordenada por nombre (A-Z).
 
 ## 3. Requisitos funcionales
 
@@ -27,8 +28,8 @@ GameShelf es una app Android para llevar la biblioteca personal de videojuegos: 
 | RF-04 | Mostrar la Biblioteca (P-01): un resumen con el total de juegos y los terminados, y la lista de juegos con nombre, plataforma, género, estado y valoración. | Imprescindible |
 | RF-05 | Añadir un juego en una pantalla propia (P-03) con validación (apartado 7).                                                                        | Imprescindible |
 | RF-06 | Borrar un juego con el icono de papelera de su fila, previa confirmación (D-01).                                                                  | Imprescindible |
-| RF-07 | Filtrar la lista por estado (Todos, Pendiente, Jugando, Terminado, Abandonado). El filtro no se guarda entre sesiones.                            | Imprescindible |
-| RF-08 | Ordenar la lista por nombre (A-Z), valoración (5→1) o estado (Pendiente → Jugando → Terminado → Abandonado). El criterio elegido se guarda en DataStore y se restaura al abrir la app. | Imprescindible |
+| RF-07 | Filtrar la lista por estado (Todos, Pendiente, Jugando, Terminado, Abandonado). El filtro no se guarda entre sesiones.                            | Opcional |
+| RF-08 | Ordenar la lista por nombre (A-Z), valoración (5→1) o estado (Pendiente → Jugando → Terminado → Abandonado). El criterio elegido se guarda en DataStore y se restaura al abrir la app. | Opcional |
 | RF-09 [A MANO] | Mostrar las estadísticas por género en una hoja inferior (P-04): una fila por cada género que tenga juegos, con una barra `Box` proporcional a su número de juegos. | Imprescindible |
 
 RF-09 la programa la autora a mano, sin IA. El agente solo deja en Biblioteca el botón «Estadísticas» y la hoja inferior con un texto provisional.
@@ -45,6 +46,10 @@ RF-09 la programa la autora a mano, sin IA. El agente solo deja en Biblioteca el
 | `genero`     | `String` | Obligatorio. Uno de: Acción, Aventura, RPG, Estrategia, Deportes, Otro             |
 | `estado`     | `String` | Obligatorio. Uno de: Pendiente, Jugando, Terminado, Abandonado                     |
 | `valoracion` | `Int`    | Obligatorio. Entero de 1 a 5                                                       |
+
+### Listas cerradas
+
+Plataforma, género y estado se definen una sola vez en `res/values/strings.xml` como `string-array` (`plataformas`, `generos`, `estados`). Los desplegables de P-02 y P-03 y la selección múltiple de géneros leen esas listas, y lo que se guarda en Room y en DataStore es el mismo texto de la lista, nunca un texto escrito a mano. «Selecciona…» es un texto aparte y no forma parte de las listas. El orden por estado usa la posición de `estados`. Los valores de `catalogo.csv` deben coincidir exactamente con estas listas.
 
 ### Acceso a datos (DAO)
 
@@ -130,7 +135,7 @@ Rutas: `biblioteca`, `perfil` y `anadir`. La pantalla inicial es Biblioteca, sal
 - Una fila por cada género que tenga al menos un juego, con el nombre del género, su número de juegos y una barra `Box` cuyo ancho es proporcional a ese número respecto al género con más juegos.
 - Las filas van de más a menos juegos; en empate, por nombre del género.
 - Si no hay juegos, muestra el texto «No hay datos para mostrar».
-- Los datos salen de una función pura del ViewModel que recibe la lista de juegos.
+- Los datos salen de una función pura del ViewModel que recibe la lista de juegos que llega del `Flow` de Room, así que las estadísticas se actualizan solas al añadir o borrar juegos. Con la lista vacía no se calcula ninguna barra, para evitar la división por cero.
 - Versión que deja el agente: botón y hoja con el texto provisional «Estadísticas pendientes».
 
 ### Diálogos
@@ -202,7 +207,7 @@ Nombres orientativos; no hace falta acertar todos.
 | PA-19 | RF-08         | Ordenas por Estado                                                    | Pendiente, Jugando, Terminado, Abandonado, y por nombre dentro de cada estado   |
 | PA-20 | RF-07, RF-08  | Con un filtro y un orden elegidos, giras el móvil                     | No se pierde ni el filtro ni el orden                                           |
 | PA-21 | RF-09         | Abres la hoja de estadísticas con juegos en la biblioteca             | Una barra por género presente, con tamaño proporcional a su número de juegos    |
-| PA-22 | RF-09         | Abres la hoja de estadísticas sin juegos                              | Se ve «No hay datos para mostrar»                                               |
+| PA-22 | RF-09         | Abres la hoja de estadísticas sin juegos                              | Se ve «No hay datos para mostrar» y la app no falla                             |
 | PA-23 | RF-04         | Dejas la biblioteca vacía                                             | La pantalla no falla y muestra el mensaje de lista vacía; el resumen es «0 juegos · 0 terminados» |
 | PA-24 | RF-04         | Activas el modo oscuro del móvil y recorres todas las pantallas       | Todo se ve legible                                                              |
 | PA-25 | RF-01 a RF-09 | Revisas los textos de la interfaz                                     | Todos vienen de `strings.xml`                                                   |

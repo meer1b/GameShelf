@@ -24,6 +24,7 @@ Proyecto propio con IA local. Unidad 2, PMDM. Autora: María Buceta.
 
 - **v1.0 (07/12/2026):** primera versión, escrita por mí: 8 funcionalidades, modelo de datos, claves de DataStore, pantallas y tabla de criterios.
 - **v1.1 (10/12/2026):** reescrita siguiendo la guía del profesor «Cómo escribir la especificación»: IDs de requisitos (RF-01 a RF-09), pantallas (P-01 a P-04), diálogo (D-01) y pruebas de aceptación (PA-01 a PA-26), apartado de alcance, tabla de validaciones, arquitectura, tabla de versiones y marca [A MANO] en las estadísticas. Además, recoge las decisiones que cerré en la sesión de Plan (alta en pantalla propia, perfil con nombre y edad obligatorios, CSV con `;`).
+- **v1.2 (10/12/2026):** tras los comentarios del profesor: listas cerradas de plataforma, género y estado como `string-array` en `strings.xml`; RF-07 y RF-08 pasan a opcionales; la función de estadísticas no calcula nada con la biblioteca vacía.
 
 
 ### Preguntas del agente en modo Plan y mis respuestas
@@ -69,6 +70,17 @@ Le dije que la especificación había pasado a v1.1, que el plan de 9 fases no c
 - **Perfil:** el agente proponía todos los campos obligatorios. Solo son obligatorios nombre y edad, porque la plataforma y los géneros favoritos son preferencias que el usuario puede no tener.
 - **Pruebas:** el agente proponía tests unitarios, que implicaban dependencias nuevas. Me quedo con `assembleDebug` y la tabla de pruebas en el emulador, como dice la especificación.
 
+### Comentarios del profesor sobre la especificación
+
+| Comentario | Qué hice |
+|---|---|
+| Indicador «ejemplos cargados» en DataStore | Clave `juegos_cargados` (RF-03); PA-14 comprueba que al borrar todo no vuelve el CSV |
+| Listas fijas para género y plataforma | `string-array` en `strings.xml` (`plataformas`, `generos`, `estados`) con desplegables; se guarda el mismo texto de la lista, y el CSV debe coincidir con ella |
+| Géneros favoritos como conjunto de textos | Clave `generos_favoritos` de tipo `Set<String>` en DataStore, con selección múltiple |
+| Estadísticas desde el Flow y biblioteca vacía | Función pura en el ViewModel sobre la lista del `Flow`; con lista vacía no calcula barras; PA-22 lo prueba |
+| Rango de valoración | Entero de 1 a 5, con estrellas; error «Elige una valoración» |
+| Imprescindible y opcional | Imprescindibles RF-01 a RF-06 y RF-09; opcionales RF-07 (filtro) y RF-08 (orden) |
+
 ### Plan resultante
 
 Nueve fases, cada una con su commit: 1 Room, DataStore y contenedor de dependencias; 2 navegación y Biblioteca en solo lectura; 3 alta de juego; 4 borrado con confirmación; 5 filtro por estado; 6 orden persistente; 7 perfil y primer arranque; 8 carga del CSV (bloqueada hasta que exista mi fichero); 9 estadísticas (a mano, mías).
@@ -86,6 +98,7 @@ Nueve fases, cada una con su commit: 1 Room, DataStore y contenedor de dependenc
 | 9 | RF-09 | PA-21, PA-22 |
 
 PA-26 se comprueba en todas las fases, y PA-24 y PA-25 se revisan en cada fase y se cierran al final.
+Orden de ejecución tras la v1.2: 1, 2, 3, 4, 7, 8, 9 y, si queda tiempo, 5 y 6 (RF-07 y RF-08, opcionales). Los números de fase no cambian.
 
 ## 3. Construcción
 
@@ -99,7 +112,7 @@ PA-26 se comprueba en todas las fases, y PA-24 y PA-25 se revisan en cada fase y
 
 | Fase | Prompt | Modelo | Commit | Notas |
 |---|---|---|---|---|
-| 1 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
+| 1 | [pega aquí tu prompt literal] | Big Pickle | [hash] Fase 1: Room, DataStore y AppContainer | Revisado con /diff. Solo las dependencias aprobadas (Room 2.8.5, KSP 2.3.6, DataStore 1.3.0) en libs.versions.toml. Entidad, DAO y claves de DataStore coinciden con la especificación. Acepté el cambio de MainActivity porque sustituye un texto escrito en el código por uno de strings.xml, aunque iba más allá de lo pedido.
 | 2 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
 | 3 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
 | 4 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |

@@ -26,3 +26,4 @@ Run from the repo root:
 - No añadir dependencias sin pedirlo antes.
 - Los cambios deben hacerse en pasos pequeños, con un commit por paso.
 - No ejecutes builds (assembleDebug, gradlew) ni hagas commits: las pruebas y los commits los hace la autora. Al terminar una tarea, avisa, di qué RF y PA cubre y cómo probarlo.
+- Plataforma, género y estado son listas cerradas definidas una sola vez como string-array en strings.xml; no se escriben a mano en el código.
