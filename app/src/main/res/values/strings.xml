@@ -1,5 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">GameShelf</string>
-    <string name="bienvenida">Tu biblioteca de videojuegos</string>
+
+    <!-- P-01 Biblioteca -->
+    <string name="biblioteca_titulo">Biblioteca</string>
+    <string name="resumen_biblioteca">%1$d juegos · %2$d terminados</string>
+    <string name="biblioteca_vacia">Todavía no hay juegos</string>
+    <string name="detalle_juego">%1$s · %2$s · %3$s</string>
+    <string name="estrella">★</string>
+    <string name="abrir_perfil">Abrir perfil</string>
+    <string name="anadir_juego">Añadir juego</string>
+    <string name="estadisticas">Estadísticas</string>
+    <string name="estadisticas_pendientes">Estadísticas pendientes</string>
+
+    <!-- P-02 y P-03 provisionales -->
+    <string name="perfil_titulo">Perfil</string>
+    <string name="volver">Volver</string>
+    <string name="pantalla_provisional">Pantalla en construcción</string>
+
+    <!-- Valor de la lista cerrada de estados que usa el resumen -->
+    <string name="estado_terminado">Terminado</string>
 </resources>

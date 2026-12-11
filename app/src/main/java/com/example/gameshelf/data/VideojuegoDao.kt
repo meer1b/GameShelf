@@ -13,7 +13,7 @@ interface VideojuegoDao {
     @Insert
     suspend fun insertar(juegos: List<Videojuego>)
 
-    /** Observa todos los juegos; el filtro y el orden se aplican en el ViewModel. */
+    /** Observa todos los juegos; la biblioteca los ordena por nombre en el ViewModel. */
     @Query("SELECT * FROM videojuegos")
     fun observarTodos(): Flow<List<Videojuego>>
 

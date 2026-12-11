@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.map
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "preferencias")
 
 /**
- * Preferencias del perfil, el orden de la biblioteca y la marca de carga del CSV.
+ * Preferencias del perfil y la marca de carga del CSV.
  */
 class PreferenciasRepositorio(private val dataStore: DataStore<Preferences>) {
 
@@ -28,8 +28,6 @@ class PreferenciasRepositorio(private val dataStore: DataStore<Preferences>) {
 
     val generosFavoritos: Flow<Set<String>> =
         dataStore.data.map { it[CLAVE_GENEROS_FAVORITOS] ?: emptySet() }
-
-    val orden: Flow<String> = dataStore.data.map { it[CLAVE_ORDEN] ?: ORDEN_NOMBRE }
 
     val juegosCargados: Flow<Boolean> = dataStore.data.map { it[CLAVE_JUEGOS_CARGADOS] ?: false }
 
@@ -56,26 +54,16 @@ class PreferenciasRepositorio(private val dataStore: DataStore<Preferences>) {
         }
     }
 
-    /** Guarda el criterio de orden de la biblioteca. */
-    suspend fun guardarOrden(orden: String) {
-        dataStore.edit { preferencias -> preferencias[CLAVE_ORDEN] = orden }
-    }
-
     /** Marca que el catálogo del CSV ya está insertado en Room. */
     suspend fun marcarJuegosCargados() {
         dataStore.edit { preferencias -> preferencias[CLAVE_JUEGOS_CARGADOS] = true }
     }
 
     companion object {
-        const val ORDEN_NOMBRE = "nombre"
-        const val ORDEN_VALORACION = "valoracion"
-        const val ORDEN_ESTADO = "estado"
-
         private val CLAVE_NOMBRE = stringPreferencesKey("nombre")
         private val CLAVE_EDAD = intPreferencesKey("edad")
         private val CLAVE_PLATAFORMA = stringPreferencesKey("plataforma")
         private val CLAVE_GENEROS_FAVORITOS = stringSetPreferencesKey("generos_favoritos")
-        private val CLAVE_ORDEN = stringPreferencesKey("orden")
         private val CLAVE_JUEGOS_CARGADOS = booleanPreferencesKey("juegos_cargados")
     }
 }
