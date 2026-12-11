@@ -652,46 +652,46 @@ lifecycle-viewmodel-savedstate-android
 }
 ```
 
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\com.google.devtools.ksp.gradle.plugin
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-aa-embeddable
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-common-deps
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-gradle-plugin
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\com.google.devtools.ksp.gradle.plugin\1.9.20-1.0.14
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\com.google.devtools.ksp.gradle.plugin\2.1.0-1.0.29
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\com.google.devtools.ksp.gradle.plugin\2.3.6
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\com.google.devtools.ksp.gradle.plugin\1.9.20-1.0.14\9983a30fd319f3d8b6dc1bf1282c65157aec8b5c
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\com.google.devtools.ksp.gradle.plugin\2.1.0-1.0.29\434e6c186e3beb582d0f0f94aeae3d4d5396e6c8
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\com.google.devtools.ksp.gradle.plugin\2.3.6\24536e4a677ba27d237c55df981b60a9122dc3ad
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing\1.9.20-1.0.14
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing\2.1.0-1.0.29
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing\2.3.6
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing\1.9.20-1.0.14\aab3bba4b1f3769c957a7445ab4244f5a67cfcfc
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing\1.9.20-1.0.14\d0db461200489d2324b319b619a6fb4eff7e1286
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing\2.1.0-1.0.29\d0702e9bcdf37a80e767d3a4da585ba6bee7e502
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing\2.1.0-1.0.29\daf71e0053bb9b8ff03a0759cd39a3071c55d4c5
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing\2.3.6\331d9b7959a79a91ddb27d99ee9f031313cf542
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-aa-embeddable\2.3.6
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-aa-embeddable\2.3.6\89a049c2ad1aabb3660d04f9afa131a8eef7fdc
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-aa-embeddable\2.3.6\9c19ae06703a49e98b4f4e46e70076dc11413bcb
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\1.9.0-1.0.13
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\1.9.20-1.0.14
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\2.0.10-1.0.24
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\2.1.0-1.0.29
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\2.3.6
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\1.9.0-1.0.13\70c1a342bf1aa070adaeb26e2c85cd18eb735e2
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\1.9.0-1.0.13\c001c57ba3e093c65d23e124adfcdf5df9dde8a2
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\1.9.0-1.0.13\c7f7cc7b043349de04d3af4add8cf8d4bd856268
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\1.9.20-1.0.14\362a1acc874336affc45175b247c7533d378cd0a
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\1.9.20-1.0.14\599321435b27d1f4044436154169a86aee733f49
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\1.9.20-1.0.14\8d6b9a88ae1aea52938e514c94c5cca44e75657e
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\1.9.20-1.0.14\d2ad74a4925af1a7cf0ff6212794d83a05a0a652
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\2.0.10-1.0.24\20212d9cc7c14794d129a7b3098b0deca42558ed
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\2.0.10-1.0.24\9ef792dbf29a1fd2c9bc969ea45c8c08c9c0a7ff
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\2.0.10-1.0.24\fd32521a87dee29ca8d074e37dc1804245076424
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\2.1.0-1.0.29\8eef73102e655299e29c9ace4849e8b70b7bec95
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\2.1.0-1.0.29\c20091f44de53706e9b2292c9e218a7ea451c819
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\com.google.devtools.ksp.gradle.plugin
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-aa-embeddable
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-common-deps
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-gradle-plugin
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\com.google.devtools.ksp.gradle.plugin\1.9.20-1.0.14
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\com.google.devtools.ksp.gradle.plugin\2.1.0-1.0.29
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\com.google.devtools.ksp.gradle.plugin\2.3.6
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\com.google.devtools.ksp.gradle.plugin\1.9.20-1.0.14\9983a30fd319f3d8b6dc1bf1282c65157aec8b5c
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\com.google.devtools.ksp.gradle.plugin\2.1.0-1.0.29\434e6c186e3beb582d0f0f94aeae3d4d5396e6c8
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\com.google.devtools.ksp.gradle.plugin\2.3.6\24536e4a677ba27d237c55df981b60a9122dc3ad
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing\1.9.20-1.0.14
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing\2.1.0-1.0.29
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing\2.3.6
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing\1.9.20-1.0.14\aab3bba4b1f3769c957a7445ab4244f5a67cfcfc
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing\1.9.20-1.0.14\d0db461200489d2324b319b619a6fb4eff7e1286
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing\2.1.0-1.0.29\d0702e9bcdf37a80e767d3a4da585ba6bee7e502
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing\2.1.0-1.0.29\daf71e0053bb9b8ff03a0759cd39a3071c55d4c5
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing\2.3.6\331d9b7959a79a91ddb27d99ee9f031313cf542
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-aa-embeddable\2.3.6
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-aa-embeddable\2.3.6\89a049c2ad1aabb3660d04f9afa131a8eef7fdc
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-aa-embeddable\2.3.6\9c19ae06703a49e98b4f4e46e70076dc11413bcb
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\1.9.0-1.0.13
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\1.9.20-1.0.14
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\2.0.10-1.0.24
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\2.1.0-1.0.29
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\2.3.6
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\1.9.0-1.0.13\70c1a342bf1aa070adaeb26e2c85cd18eb735e2
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\1.9.0-1.0.13\c001c57ba3e093c65d23e124adfcdf5df9dde8a2
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\1.9.0-1.0.13\c7f7cc7b043349de04d3af4add8cf8d4bd856268
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\1.9.20-1.0.14\362a1acc874336affc45175b247c7533d378cd0a
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\1.9.20-1.0.14\599321435b27d1f4044436154169a86aee733f49
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\1.9.20-1.0.14\8d6b9a88ae1aea52938e514c94c5cca44e75657e
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\1.9.20-1.0.14\d2ad74a4925af1a7cf0ff6212794d83a05a0a652
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\2.0.10-1.0.24\20212d9cc7c14794d129a7b3098b0deca42558ed
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\2.0.10-1.0.24\9ef792dbf29a1fd2c9bc969ea45c8c08c9c0a7ff
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\2.0.10-1.0.24\fd32521a87dee29ca8d074e37dc1804245076424
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\2.1.0-1.0.29\8eef73102e655299e29c9ace4849e8b70b7bec95
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-api\2.1.0-1.0.29\c20091f44de53706e9b2292c9e218a7ea451c819
 
 
 ---
@@ -790,10 +790,10 @@ Actually, the AGENTS.md toolchain is fictional/futuristic (AGP 9.3.3, Gradle 9.5
 1.9.20-1.0.14
 2.1.0-1.0.29
 2.3.6
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-gradle-plugin\2.3.6\3227252bf2a2d05ba41ef6d252b9820a56f744d8\symbol-processing-gradle-plugin-2.3.6.pom
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-gradle-plugin\2.3.6\6e369de62ffed7bb0bd2f89185470e00f2f47184\symbol-processing-gradle-plugin-2.3.6.jar
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-gradle-plugin\2.3.6\7ec4e773ab9acdbdff00257c3782b40a14924868\symbol-processing-gradle-plugin-2.3.6.module
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-gradle-plugin\2.3.6\df0e6b4d33713b0e5febfd1f63823763b7bff020\symbol-processing-gradle-plugin-2.3.6-sources.jar
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-gradle-plugin\2.3.6\3227252bf2a2d05ba41ef6d252b9820a56f744d8\symbol-processing-gradle-plugin-2.3.6.pom
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-gradle-plugin\2.3.6\6e369de62ffed7bb0bd2f89185470e00f2f47184\symbol-processing-gradle-plugin-2.3.6.jar
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-gradle-plugin\2.3.6\7ec4e773ab9acdbdff00257c3782b40a14924868\symbol-processing-gradle-plugin-2.3.6.module
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\com.google.devtools.ksp\symbol-processing-gradle-plugin\2.3.6\df0e6b4d33713b0e5febfd1f63823763b7bff020\symbol-processing-gradle-plugin-2.3.6-sources.jar
 
 
 **Tool: shell**
@@ -1168,7 +1168,7 @@ Also should I ask whether to use `kotlinx-coroutines-test`? Covered by A/B impli
 
 Also ask about theme/dark mode: Theme.kt uses dynamic color? Acceptance: dark mode legible. Default template theme handles. Fine.
 
-One more possible question: does she want the plan written to a file in C:\Users\María\.opencode\plan? The instruction: "Do not create or update plan files unless the user explicitly asks you to". User didn't ask for a file; they asked "hazme un plan" in conversation. So deliver in chat. Fine.
+One more possible question: does she want the plan written to a file in C:\Users\<usuario>\.opencode\plan? The instruction: "Do not create or update plan files unless the user explicitly asks you to". User didn't ask for a file; they asked "hazme un plan" in conversation. So deliver in chat. Fine.
 
 After answers, I'll produce the plan. But this turn should just ask. I can also give a brief note about what I found (empty project, deps missing) and that I'll wait for answers. The question tool itself renders questions. Then end turn.
 
@@ -2892,7 +2892,7 @@ _Thinking:_
 
 The user says "Adelante con la fase 1" — implement phase 1. But I'm in Plan mode! The system prompt says: "You are in Plan mode... Do not modify any other files or ask a subagent to do so. You remain in Plan mode until the user switches agents. If the user asks you to implement changes, do not do so. Tell them they need to switch agents."
 
-Hmm. The user now says "Adelante con la fase 1" and asks me to implement. But I'm still in Plan mode (no agent switch indicated). Wait — the system-update only says AGENTS.md changed; it doesn't say switched out of plan mode. The instructions at top: "You are in Plan mode. Discuss the plan with the user directly in the conversation. Do not create or update plan files unless the user explicitly asks you to; when they do, write them only in C:\Users\María\.opencode\plan. Do not modify any other files or ask a subagent to do so. You remain in Plan mode until the user switches agents. If the user asks you to implement changes, do not do so. Tell them they need to switch agents."
+Hmm. The user now says "Adelante con la fase 1" and asks me to implement. But I'm still in Plan mode (no agent switch indicated). Wait — the system-update only says AGENTS.md changed; it doesn't say switched out of plan mode. The instructions at top: "You are in Plan mode. Discuss the plan with the user directly in the conversation. Do not create or update plan files unless the user explicitly asks you to; when they do, write them only in C:\Users\<usuario>\.opencode\plan. Do not modify any other files or ask a subagent to do so. You remain in Plan mode until the user switches agents. If the user asks you to implement changes, do not do so. Tell them they need to switch agents."
 
 So I must NOT implement. I need to tell them to switch to Build agent. Also answer their question: what RF and PA phase 1 covers. And note the new AGENTS rules (no builds/commits). Also acknowledge CSV exists → phase 8 unblocked.
 
@@ -4815,8 +4815,8 @@ Now, let's think about whether `room-runtime` 2.8.5 has `Flow` support without r
 }
 ```
 
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\androidx.room\room-runtime\2.8.5\cea12c105b6b51eac336a5db5782e397150d7320\room-runtime-2.8.5.module
-C:\Users\Mar�a\.gradle\caches\modules-2\files-2.1\androidx.room\room-runtime\2.8.5\ef889ca5a0955c49fcb9f1e7ab5cb32737d76e8b\room-runtime-2.8.5.pom
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\androidx.room\room-runtime\2.8.5\cea12c105b6b51eac336a5db5782e397150d7320\room-runtime-2.8.5.module
+C:\Users\<usuario>\.gradle\caches\modules-2\files-2.1\androidx.room\room-runtime\2.8.5\ef889ca5a0955c49fcb9f1e7ab5cb32737d76e8b\room-runtime-2.8.5.pom
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <!-- This module was also published with a richer model, Gradle metadata,  -->
