@@ -1,195 +1,216 @@
 # Manual: GameShelf
 
-Proyecto propio con IA local. Unidad 2, PMDM. Autora: María Buceta.
+Proyecto propio con IA local · PMDM, Unidad 2 · Autora: María Buceta
+
+> Marcas que hay que borrar antes de entregar: `[PENDIENTE]` falta un dato tuyo · `[REVISA]` comprueba que es cierto · `[CONFIRMA]` decisión pendiente.
 
 ## 1. Entorno
 
-- **Equipo:** Windows 11, 16 GB de RAM y tarjeta gráfica con 4 GB.
-- **Instalación de Ollama:** instalador oficial para Windows. Se ejecuta desde la bandeja del sistema.
-- **Modelo local:** `qwen3:8b`, descargado con `ollama pull qwen3:8b`.
-- **Contexto:** `OLLAMA_CONTEXT_LENGTH` a 8K, para que el modelo use la GPU todo lo posible pero sin perder demasiado contexto.
-- **Comprobación con `ollama ps`:**
-  ```
-  NAME        ID              SIZE      PROCESSOR          CONTEXT       
-  qwen3:8b    500a1f067a9f    6.6 GB    64%/36% CPU/GPU    8192     
-  ```
-- **Rendimiento del modelo local:** las tres pruebas de la sección 3 tardaron entre 1 min 58 s y 10 min 29 s. La lectura del proyecto tardó 8 min 17 s, la creación de un fichero 1 min 58 s y un cambio pequeño en `strings.xml` 10 min 29 s. Detalle en la sección 3.
-- **Modelos usados para desarrollar la app:** no uso el modelo local para desarrollar, porque con esos tiempos no es viable trabajar fase a fase. Uso Big Pickle y, cuando se agota, DeepSeek.
-- **Agente:** OpenCode, con `AGENTS.md` generado con `/init` y revisado a mano (entre otras cosas, prohíbe añadir dependencias sin pedir permiso).
-- **Repositorio:** Git con commit inicial, subido a GitHub. La carpeta `.idea/` se quitó del repositorio con `git rm --cached` y se añadió a `.gitignore`.
+**Equipo:** Windows 11, 16 GB de RAM y tarjeta gráfica de 4 GB.
+
+**Ollama:** lo instalé con el instalador oficial para Windows, descargué el modelo con `ollama pull qwen3:8b` y comprobé la instalación con `ollama list`. Amplié el contexto con la variable `OLLAMA_CONTEXT_LENGTH` [PENDIENTE: dónde la configuraste y cómo reiniciaste Ollama]. Con `ollama ps` se ve: qwen3:8b, 6,6 GB, 64 % CPU / 36 % GPU y contexto 8192. [CONFIRMA: el enunciado pide un contexto mínimo de 32.768; súbelo, repite `ollama ps` y actualiza este dato.]
+
+**Pruebas del modelo local** en OpenCode, con `ollama/qwen3:8b` elegido en `/models`:
+
+| Prueba | Modo | Tiempo |
+|---|---|---|
+| Leer el proyecto | Plan | 8 min 17 s |
+| Crear un fichero | Build | 1 min 58 s |
+| Modificar `strings.xml` | Build | 10 min 29 s |
+
+Funcionó, pero era demasiado lento para usarlo durante todo el desarrollo.
+
+**Modelos para desarrollar:** OpenCode con Big Pickle (modelo gratuito de OpenCode) y DeepSeek cuando se agotaba el uso de Big Pickle.
+
+**Git y AGENTS.md:** creé el repositorio en GitHub e hice el primer commit antes de pedir nada al agente. Hago un commit por fase y guardo las sesiones exportadas con `/export` en `sesiones/`. Generé `AGENTS.md` con `/init` y añadí mis normas: responder en español, no añadir dependencias sin permiso, hacer cambios pequeños y dejarme a mí la compilación y los commits.
 
 ## 2. Especificación
 
-### Versiones
+### 2.1 Versiones
 
-- **v1.0 (07/12/2026):** primera versión, escrita por mí: 8 funcionalidades, modelo de datos, claves de DataStore, pantallas y tabla de criterios.
-- **v1.1 (10/12/2026):** reescrita siguiendo la guía del profesor «Cómo escribir la especificación»: IDs de requisitos (RF-01 a RF-09), pantallas (P-01 a P-04), diálogo (D-01) y pruebas de aceptación (PA-01 a PA-26), apartado de alcance, tabla de validaciones, arquitectura, tabla de versiones y marca [A MANO] en las estadísticas. Además, recoge las decisiones que cerré en la sesión de Plan (alta en pantalla propia, perfil con nombre y edad obligatorios, CSV con `;`).
-- **v1.2 (10/12/2026):** tras los comentarios del profesor: listas cerradas de plataforma, género y estado como `string-array` en `strings.xml`; RF-07 y RF-08 pasan a opcionales; la función de estadísticas no calcula nada con la biblioteca vacía.
+- **v1.0 (07/12/2026):** la redactó OpenCode a partir de mis ideas: perfil, biblioteca con filtro y orden, estadísticas a mano, Room, DataStore y carga desde CSV.
+- **v1.1 (10/12/2026):** la reescribí siguiendo la guía del profesor (ver 2.2).
+- **v1.2 (10/12/2026):** incorporé los comentarios del profesor (ver 2.3).
+- **v1.3 (11/12/2026):** descarté RF-07 (filtro) y RF-08 (orden), que ya eran opcionales, para reducir el alcance. La lista queda ordenada siempre por nombre (A-Z).
 
+### 2.2 Qué cambié de la propuesta de la IA
 
-### Preguntas del agente en modo Plan y mis respuestas
-
-Le pedí al agente (modo Plan, con `@ESPECIFICACION.md`) un plan por fases en el que cada fase compilase, se pudiese probar y terminase en un commit, y que antes me preguntase todo lo ambiguo. Revisó el proyecto (solo el esqueleto de Compose, sin Room, DataStore, ViewModel ni navegación, y sin `catalogo.csv`) e hizo tres rondas de preguntas.
-
-**Primera ronda**
-
-| Pregunta | Recomendación del agente | Mi respuesta |
+| La IA propuso | Lo cambié por | Motivo |
 |---|---|---|
-| Dependencias | Room 2.8.5 + KSP 2.3.6, DataStore Preferences 1.3.0, lifecycle-compose 2.11.1 y Navigation Compose | La recomendada |
-| Catálogo CSV | Que lo crease él con unos 15 juegos | Lo aporto yo; él solo hace el parser y la carga |
-| Estadísticas a mano | Dejar `data class`, firma de la función pura con TODO y hoja provisional | Solo el botón y la hoja con texto provisional; el resto lo diseño yo |
-| Campos obligatorios del perfil | Nombre, edad, plataforma y al menos un género | Solo nombre y edad; el resto opcional |
-| «Perfil vacío» en el primer arranque | Nombre ausente o en blanco | La recomendada |
-| Sentido del orden | Nombre A-Z, valoración 5→1, estado Pendiente → Jugando → Terminado → Abandonado | La recomendada |
-| Formulario de alta | Estrellas, selectores con «Selecciona…», estado Pendiente por defecto | La recomendada |
-| Cómo se borra | Icono de papelera en la fila | La recomendada |
-| Pruebas | Tests unitarios de lógica + checklist en emulador | Sin tests nuevos: solo compilar y probar a mano |
+| Seis apartados generales, sin IDs | Los 10 apartados de la guía, con IDs RF, P, D y PA | Seguir la guía y relacionar fases con pruebas |
+| Sin alta ni borrado de juegos | RF-05 (alta con validación) y RF-06 (borrado con confirmación) | Lo exige el enunciado |
+| Listas de plataforma, género y estado abiertas | `string-array` en `strings.xml` | Evitar valores escritos a mano distintos |
+| CSV sin formato concreto | Cabecera, separador `;`, UTF-8, 5 juegos; se omiten filas inválidas | Carga predecible y comprobable |
+| Estadísticas sin concretar | Una barra por género, proporcional al mayor, de más a menos juegos | Poder programarla y probarla |
+| Perfil sin validaciones | Nombre (1-40) y edad (1-120) obligatorios; plataforma y géneros opcionales | Definir validaciones y primer arranque |
+| Navegación sin definir | Rutas `biblioteca`, `perfil` y `anadir` con Navigation Compose | Dejarla decidida |
+| Sin pruebas identificadas | Pruebas de aceptación ligadas a cada RF (20 tras la v1.3) | Comprobar la app en el emulador |
 
-**Segunda ronda**
+### 2.3 Comentarios del profesor
 
-| Pregunta | Recomendación del agente | Mi respuesta |
-|---|---|---|
-| Formato del CSV | Cabecera y coma | Cabecera y coma (luego cambiado, ver tercera ronda) |
-| Qué hacer mientras no exista el CSV | Dejar uno provisional | Esperar a mi fichero: la fase 8 queda bloqueada |
-| Filas inválidas en el CSV | Saltarlas y cargar el resto | La recomendada |
-| Dónde va el formulario de alta | Pantalla propia | La recomendada (ruta `anadir`) |
+Añadí la marca `juegos_cargados` en DataStore para que el CSV no vuelva tras borrar todos los juegos (PA-14); definí `plataformas`, `generos` y `estados` en `strings.xml`; los géneros favoritos se guardan como `Set<String>`; la valoración es un entero de 1 a 5 con estrellas; las estadísticas salen del `Flow` y con la biblioteca vacía no se calcula ninguna barra (PA-22); y RF-07 y RF-08 pasaron a opcionales.
 
-**Tercera ronda (tras pasar la especificación a v1.1)**
+### 2.4 Plan en modo Plan
 
-Le dije que la especificación había pasado a v1.1, que el plan de 9 fases no cambiaba y que en cada fase me indicase qué RF y qué PA cubre. Releyó la especificación, hizo la tabla de cobertura y detectó una contradicción: en la segunda ronda yo había elegido coma y la v1.1 dice `;`.
+Pedí a OpenCode, con `@ESPECIFICACION.md`, nueve fases compilables y comprobables, cada una con su commit, y que me preguntase lo que no estuviera claro. Comprobó que el proyecto era solo el esqueleto de Compose. En tres rondas de preguntas acordamos:
 
-| Pregunta | Recomendación del agente | Mi respuesta |
-|---|---|---|
-| Separador del CSV | Punto y coma, como la v1.1 | La recomendada |
-| Quién crea el CSV | (sin recomendación) | Lo aporto yo, como habíamos acordado |
+- **Dependencias:** Room 2.8.5, KSP 2.3.6, DataStore Preferences 1.3.0, lifecycle-compose 2.11.1 y Navigation Compose.
+- **CSV:** lo creo yo con 5 juegos; el agente solo hace el parser y la carga. Primero elegí coma, el agente vio que la v1.1 decía `;` y me preguntó; me quedé con `;`.
+- **Estadísticas:** el agente solo deja el botón y una hoja provisional.
+- **Perfil:** vacío si falta el nombre. **Alta:** pantalla propia con selectores y estrellas. **Borrado:** icono de papelera.
+- **Pruebas:** `assembleDebug` y pruebas manuales en el emulador, sin tests unitarios.
 
-### Qué cambié respecto a lo que proponía la IA, y por qué
+| Fase | Contenido | RF | PA |
+|---|---|---|---|
+| 1 | Room, DataStore y `AppContainer` | Base de RF-01 a RF-06 y RF-09 | PA-26 |
+| 2 | Navegación y Biblioteca (lectura) | RF-04; botón y hoja provisional de RF-09 | PA-23 (PA-24 y PA-25 parciales) |
+| 3 | Alta de juegos | RF-05 | PA-08 a PA-10 |
+| 4 | Borrado con confirmación | RF-06 | PA-11 a PA-13 |
+| 5 | Filtro por estado | Descartada en v1.3 | — |
+| 6 | Orden persistente | Descartada en v1.3 | — |
+| 7 | Perfil y primer arranque | RF-01, RF-02 | PA-01 a PA-05 |
+| 8 | Carga del CSV | RF-03 | PA-06, PA-07, PA-14 |
+| 9 | Estadísticas, a mano | RF-09 | PA-21, PA-22 |
 
-- **Catálogo:** el agente quería generar unos 15 juegos. Lo hago yo con 5 juegos, porque es lo que pide la especificación y así controlo los datos de prueba.
-- **Estadísticas:** el agente quería dejar preparada la `data class` y la firma de la función. Le pedí solo el botón y la hoja provisional, porque esa parte tiene que ser mía de principio a fin.
-- **Perfil:** el agente proponía todos los campos obligatorios. Solo son obligatorios nombre y edad, porque la plataforma y los géneros favoritos son preferencias que el usuario puede no tener.
-- **Pruebas:** el agente proponía tests unitarios, que implicaban dependencias nuevas. Me quedo con `assembleDebug` y la tabla de pruebas en el emulador, como dice la especificación.
-
-### Comentarios del profesor sobre la especificación
-
-| Comentario | Qué hice |
-|---|---|
-| Indicador «ejemplos cargados» en DataStore | Clave `juegos_cargados` (RF-03); PA-14 comprueba que al borrar todo no vuelve el CSV |
-| Listas fijas para género y plataforma | `string-array` en `strings.xml` (`plataformas`, `generos`, `estados`) con desplegables; se guarda el mismo texto de la lista, y el CSV debe coincidir con ella |
-| Géneros favoritos como conjunto de textos | Clave `generos_favoritos` de tipo `Set<String>` en DataStore, con selección múltiple |
-| Estadísticas desde el Flow y biblioteca vacía | Función pura en el ViewModel sobre la lista del `Flow`; con lista vacía no calcula barras; PA-22 lo prueba |
-| Rango de valoración | Entero de 1 a 5, con estrellas; error «Elige una valoración» |
-| Imprescindible y opcional | Imprescindibles RF-01 a RF-06 y RF-09; opcionales RF-07 (filtro) y RF-08 (orden) |
-
-### Plan resultante
-
-Nueve fases, cada una con su commit: 1 Room, DataStore y contenedor de dependencias; 2 navegación y Biblioteca en solo lectura; 3 alta de juego; 4 borrado con confirmación; 5 filtro por estado; 6 orden persistente; 7 perfil y primer arranque; 8 carga del CSV (bloqueada hasta que exista mi fichero); 9 estadísticas (a mano, mías).
-
-| Fase | RF | PA |
-|---|---|---|
-| 1 | Soporte de RF-01 a RF-09 | PA-26 |
-| 2 | RF-04; botón y hoja provisional de RF-09 | PA-23; PA-24 y PA-25 parciales; PA-26 |
-| 3 | RF-05 | PA-08, PA-09, PA-10 |
-| 4 | RF-06 | PA-11, PA-12, PA-13 |
-| 5 | RF-07 | PA-15, PA-16, PA-17; parte de PA-20 |
-| 6 | RF-08 | PA-18, PA-19, PA-20 |
-| 7 | RF-01, RF-02 | PA-01 a PA-05 |
-| 8 | RF-03 | PA-06, PA-07, PA-14 |
-| 9 | RF-09 | PA-21, PA-22 |
-
-PA-26 se comprueba en todas las fases, y PA-24 y PA-25 se revisan en cada fase y se cierran al final.
-Orden de ejecución tras la v1.2: 1, 2, 3, 4, 7, 8, 9 y, si queda tiempo, 5 y 6 (RF-07 y RF-08, opcionales). Los números de fase no cambian.
+PA-26 se comprueba en todas las fases; PA-24 y PA-25 se cierran al final. Mantengo la numeración original del plan.
 
 ## 3. Construcción
 
-### Pruebas con el modelo local
+### 3.1 Cómo trabajo cada fase
 
-- **Prueba 1, lectura del proyecto (Plan):** 8 min 17 s. Prompt: «¿De qué trata este proyecto? Responde en pocas líneas».
-- **Prueba 2, creación de fichero (Build):** 1 min 58 s. Prompt: «Crea un fichero prueba.txt con el texto hola».
-- **Prueba 3, cambio pequeño (Build):** 10 min 29 s. Prompt: «Añade en strings.xml un texto de bienvenida con el texto hola».
+1. Pido una sola fase en OpenCode, indicando los RF y PA que cubre.
+2. Reviso cada cambio con `/diff` y deshago con `/undo` lo que no me convence.
+3. Compilo yo con `assembleDebug`; si hay errores, se los paso al agente.
+4. Exporto la sesión con `/export` a `sesiones/` y quito las rutas con mi usuario.
+5. Hago el commit de la fase y `git push`.
 
-### Construcción por fases
+### 3.2 Fases
 
-| Fase | Prompt | Modelo | Commit | Notas |
-|---|---|---|---|---|
-| 1 | [pega aquí tu prompt literal] | Big Pickle | [hash] Fase 1: Room, DataStore y AppContainer | Revisado con /diff. Solo las dependencias aprobadas (Room 2.8.5, KSP 2.3.6, DataStore 1.3.0) en libs.versions.toml. Entidad, DAO y claves de DataStore coinciden con la especificación. Acepté el cambio de MainActivity porque sustituye un texto escrito en el código por uno de strings.xml, aunque iba más allá de lo pedido.
-| 2 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
-| 3 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
-| 4 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
-| 5 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
-| 6 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
-| 7 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
-| 8 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
-| 9 | A mano, sin IA | — | [PENDIENTE] | Ver sección 4 |
+| Fase | Modelo | Commit | Sesión |
+|---|---|---|---|
+| 1 | Big Pickle [REVISA] | `efc9e04` Fase 1: Room, DataStore y AppContainer | `sesiones/session1.md` |
+| 2 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
+| 3 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
+| 4 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
+| 7 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
+| 8 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
+| 9 | A mano, sin IA | [PENDIENTE] | — |
 
-### Errores y soluciones
+#### Fase 1: Room, DataStore y contenedor
 
-- **Ficheros del IDE en el repositorio:** `.idea/gradle.xml` aparecía como modificado en cada sesión. Lo quité del repositorio con `git rm --cached` y añadí `.idea/` a `.gitignore`.
-- **Contradicción en el CSV:** en la sesión de Plan elegí coma como separador, pero la v1.1 dice `;`. El agente lo detectó al releer la especificación y me preguntó; me quedé con `;`.
-- [PENDIENTE: errores de cada fase de construcción y cómo se resolvieron]
+- **Qué pedí:** en modo Plan, «Adelante con la fase 1. Antes de empezar, dime qué RF y PA cubre. No compiles ni hagas commit, lo haré yo. Ya existe app/src/main/res/raw/catalogo.csv, así que la fase 8 ya no está bloqueada. Cuando termines, dime cómo comprobar que funciona». Después cambié a Build y escribí «Arranca fase 1».
+- **Qué hizo:** añadió KSP, Room y DataStore en `libs.versions.toml` y `app/build.gradle.kts`; creó en `data/` `Videojuego`, `VideojuegoDao`, `GameShelfDatabase`, `JuegosRepositorio` y `PreferenciasRepositorio`, además de `AppContainer` y `GameShelfApplication`; actualizó el manifest y puso en `MainActivity` un texto provisional desde `strings.xml`, cambio que acepté.
+- **Qué revisé en `/diff`:** los seis campos de la entidad, el DAO (insertar, leer con `Flow`, borrar por `id`), las claves de DataStore y los repositorios. Navigation y lifecycle-compose se dejaron para la fase 2, porque aún no se usaban. [CONFIRMA: en esta fase se creó también la clave `orden`, que sobra desde la v1.3; quítala del código.]
+- **Qué falló:** el agente vio que `catalogo.csv` estaba en Windows-1252 y tenía valores fuera de las listas (`Metroidvania`, `Nintendo 64`). Lo pasé a UTF-8 y corregí los valores.
+- **Resultado:** compila. **Capturas:** [PENDIENTE: `/diff` y compilación correcta en `capturas/`].
+
+#### Fases 2, 3, 4, 7 y 8
+
+[PENDIENTE: mismo esquema para cada una: qué pedí, qué hizo, qué revisé o deshice, qué falló, resultado y capturas.]
+
+### 3.3 Problemas y soluciones
+
+- **`.idea/` en Git:** `.idea/gradle.xml` cambiaba en cada sesión. Lo saqué con `git rm --cached` y añadí `.idea/` a `.gitignore`.
+- **Separador del CSV:** contradicción entre mi respuesta en el Plan (coma) y la v1.1 (`;`); la detectó el agente y me quedé con `;`.
+- **Rutas personales:** `sesiones/session2.md` tenía rutas con mi usuario de Windows; las cambié por `<usuario>` en un commit aparte.
+- [PENDIENTE: problemas de las siguientes fases.]
 
 ## 4. Funcionalidad hecha a mano
 
-Estadísticas por género (RF-09, P-04), programadas sin IA y con OpenCode cerrado (clip 4).
+Estadísticas por género (RF-09, P-04), programadas sin IA y con OpenCode cerrado (clip 4). Toca el ViewModel y la pantalla.
 
 - **Ficheros:** [PENDIENTE]
-- **`data class`:** [PENDIENTE: nombre y campos]
-- **Función pura en el ViewModel:** [PENDIENTE: qué recibe, qué devuelve, cómo cuenta y ordena (de más a menos juegos, en empate por nombre del género)]
-- **Hoja inferior con barras `Box`:** [PENDIENTE: cómo se calcula el ancho proporcional al género con más juegos y el mensaje «No hay datos para mostrar»]
+- **Cómo funciona:** [PENDIENTE: la `data class`, la función pura del ViewModel (qué recibe y devuelve, cómo cuenta y ordena) y la hoja con barras `Box` (cálculo del ancho y mensaje «No hay datos para mostrar»). Se actualiza sola porque la lista llega del `Flow` de Room.]
+- **Dificultades:** [PENDIENTE]
+- **Captura:** [PENDIENTE]
 
 ## 5. Arquitectura
 
-[PENDIENTE: confirmar con el código final. Lo previsto en la especificación es:]
+| Capa | Clases | Qué hace |
+|---|---|---|
+| Datos | `Videojuego`, `VideojuegoDao`, `GameShelfDatabase`, `JuegosRepositorio`, `PreferenciasRepositorio` | Entidad y consultas de Room (lecturas como `Flow`); los repositorios gestionan Room, el CSV y DataStore |
+| Contenedor | `AppContainer`, `GameShelfApplication` | Crea los repositorios una sola vez y los comparte |
+| ViewModel | `BibliotecaViewModel`, `AnadirJuegoViewModel`, `PerfilViewModel` y sus `UiState` | Guardan el estado de cada pantalla y ejecutan las acciones |
+| Interfaz | Pantallas Biblioteca, Perfil y Añadir juego, `DialogoBorrar`, `HojaEstadisticas`, `NavHost` | Muestran el estado y envían las acciones al ViewModel |
 
-- **Datos:** `Videojuego` (entidad, tabla `videojuegos`), `VideojuegoDao` (insertar, leer como `Flow`, borrar por `id`), `GameShelfDatabase`, `JuegosRepositorio` (Room y lectura del CSV) y `PreferenciasRepositorio` (DataStore).
-- **Contenedor:** `AppContainer` y `GameShelfApplication`, declarada con `android:name` en el manifest.
-- **ViewModel:** `BibliotecaViewModel` + `BibliotecaUiState`, `AnadirJuegoViewModel` + `AnadirJuegoUiState`, `PerfilViewModel` + `PerfilUiState`. El estado de los formularios vive en el `UiState`, no en `remember`.
-- **Interfaz:** `PantallaBiblioteca`, `PantallaPerfil`, `PantallaAnadirJuego`, `DialogoBorrar`, `HojaEstadisticas` y la navegación con `NavHost` (rutas `biblioteca`, `perfil` y `anadir`).
+[REVISA: nombres y conexiones con el código final.]
+
+```mermaid
+flowchart TD
+    A[GameShelfApplication] --> B[AppContainer]
+    B --> C[JuegosRepositorio]
+    B --> D[PreferenciasRepositorio]
+    C --> E[(Room: VideojuegoDao)]
+    C --> F[catalogo.csv]
+    D --> G[(DataStore)]
+    H[ViewModel + UiState] --> C
+    H --> D
+    I[Pantallas Compose] --> H
+```
+
+**Preguntas del clip 6:**
+
+- **¿Por qué una factoría para los ViewModel?** Porque reciben repositorios en el constructor y Android no sabe dárselos; la `ViewModelProvider.Factory` los saca del contenedor.
+- **¿Dónde se crea el contenedor?** En `GameShelfApplication` (declarada con `android:name` en el manifest), para compartir una sola base de datos y un solo DataStore. [PENDIENTE: confirma fichero y método.]
+- **¿Qué hilo se usa al leer y escribir?** Uno distinto del principal, para no bloquear la interfaz. [PENDIENTE: confirma con el código si es `Dispatchers.IO` y desde dónde se lanza.]
 
 ## 6. Pruebas
 
-| ID | RF | Prueba | Resultado |
-|---|---|---|---|
-| PA-01 | RF-02 | Primer arranque con perfil vacío abre Perfil | [PENDIENTE] |
-| PA-02 | RF-01 | Nombre vacío o solo espacios no se guarda | [PENDIENTE] |
-| PA-03 | RF-01 | Edad 0 y 150 dan error | [PENDIENTE] |
-| PA-04 | RF-01 | Perfil válido sin plataforma ni géneros se guarda; Atrás no vuelve a Perfil | [PENDIENTE] |
-| PA-05 | RF-01 | Al reabrir, Perfil muestra los valores guardados | [PENDIENTE] |
-| PA-06 | RF-03, RF-04 | Aparecen los 5 juegos del CSV y el resumen coincide | [PENDIENTE] |
-| PA-07 | RF-03 | Al reabrir, los juegos no se duplican | [PENDIENTE] |
-| PA-08 | RF-05 | Alta válida aparece y persiste | [PENDIENTE] |
-| PA-09 | RF-05 | Guardar vacío muestra errores en nombre, plataforma, género y valoración | [PENDIENTE] |
-| PA-10 | RF-05 | Girar el móvil no borra el formulario | [PENDIENTE] |
-| PA-11 | RF-06 | La papelera abre D-01 con el nombre | [PENDIENTE] |
-| PA-12 | RF-06 | Cancelar conserva el juego | [PENDIENTE] |
-| PA-13 | RF-06 | Borrar elimina el juego y actualiza el resumen | [PENDIENTE] |
-| PA-14 | RF-03, RF-06 | Borrar todo y reabrir: no vuelve el CSV | [PENDIENTE] |
-| PA-15 | RF-07 | Filtrar por un estado | [PENDIENTE] |
-| PA-16 | RF-07 | «Todos» muestra todo | [PENDIENTE] |
-| PA-17 | RF-07 | Estado sin juegos muestra «No hay juegos con este estado» | [PENDIENTE] |
-| PA-18 | RF-08 | Orden por valoración se conserva al reabrir | [PENDIENTE] |
-| PA-19 | RF-08 | Orden por estado con desempate por nombre | [PENDIENTE] |
-| PA-20 | RF-07, RF-08 | Girar conserva filtro y orden | [PENDIENTE] |
-| PA-21 | RF-09 | Una barra por género, proporcional | [PENDIENTE] |
-| PA-22 | RF-09 | Sin juegos: «No hay datos para mostrar» | [PENDIENTE] |
-| PA-23 | RF-04 | Biblioteca vacía: mensaje y «0 juegos · 0 terminados» | [PENDIENTE] |
-| PA-24 | RF-04 | Modo oscuro legible en todas las pantallas | [PENDIENTE] |
-| PA-25 | RF-01 a RF-09 | Todos los textos vienen de `strings.xml` | [PENDIENTE] |
-| PA-26 | RF-01 a RF-09 | `assembleDebug` termina sin errores | [PENDIENTE] |
+Recorridas en el emulador en el clip 5. Dispositivo y versión de Android: [PENDIENTE]. Detalle completo de cada prueba en el apartado 10 de `ESPECIFICACION.md`.
+
+| ID | RF | Prueba | Resultado esperado | Resultado |
+|---|---|---|---|---|
+| PA-01 | RF-02 | Primer arranque con perfil vacío | Se abre Perfil | [PENDIENTE] |
+| PA-02 | RF-01 | Guardar con nombre vacío o solo espacios | Error bajo el campo; no guarda | [PENDIENTE] |
+| PA-03 | RF-01 | Guardar con edad 0 y con 150 | Error en ambos casos; no guarda | [PENDIENTE] |
+| PA-04 | RF-01 | Guardar nombre y edad válidos, sin opcionales | Guarda, abre Biblioteca y Atrás no vuelve | [PENDIENTE] |
+| PA-05 | RF-01 | Cerrar, abrir y entrar en Perfil | Muestra los valores guardados | [PENDIENTE] |
+| PA-06 | RF-03, RF-04 | Ver Biblioteca tras el primer perfil | 5 juegos del CSV y resumen correcto | [PENDIENTE] |
+| PA-07 | RF-03 | Cerrar y reabrir | Los juegos siguen y no se duplican | [PENDIENTE] |
+| PA-08 | RF-05 | Añadir un juego válido | Aparece y sigue al reabrir | [PENDIENTE] |
+| PA-09 | RF-05 | Guardar el alta sin rellenar nada | Errores en nombre, plataforma, género y valoración | [PENDIENTE] |
+| PA-10 | RF-05 | Girar con el alta a medias | No se pierde nada | [PENDIENTE] |
+| PA-11 | RF-06 | Pulsar la papelera | D-01 con el nombre del juego | [PENDIENTE] |
+| PA-12 | RF-06 | Cancelar en D-01 | El juego sigue | [PENDIENTE] |
+| PA-13 | RF-06 | Borrar en D-01 | Desaparece y el resumen se actualiza | [PENDIENTE] |
+| PA-14 | RF-03, RF-06 | Borrar todo, cerrar y reabrir | Sigue vacía, «Todavía no hay juegos» | [PENDIENTE] |
+| PA-21 | RF-09 | Estadísticas con juegos | Una barra proporcional por género | [PENDIENTE] |
+| PA-22 | RF-09 | Estadísticas sin juegos | «No hay datos para mostrar», sin fallos | [PENDIENTE] |
+| PA-23 | RF-04 | Biblioteca vacía | «Todavía no hay juegos» y «0 juegos · 0 terminados» | [PENDIENTE] |
+| PA-24 | RF-04 | Modo oscuro en todas las pantallas | Todo legible | [PENDIENTE] |
+| PA-25 | Todos | Revisar los textos | Todos en `strings.xml` | [PENDIENTE] |
+| PA-26 | Todos | `assembleDebug` | Compila sin errores | [PENDIENTE] |
+
+PA-15 a PA-20 (filtro y orden) no se hacen: RF-07 y RF-08 se descartaron en la v1.3.
 
 ## 7. Conclusiones
 
-**En la planificación:**
-
-- **Bien:** el agente respetó `AGENTS.md` y pidió permiso antes de proponer dependencias; preguntó antes de planificar, como le pedí; detectó la contradicción del separador del CSV entre mi respuesta y la v1.1, y relacionó cada fase con sus RF y PA.
-- **A vigilar:** varias recomendaciones iban más allá de la especificación (15 juegos en el CSV, tests unitarios con dependencias nuevas, campos del perfil obligatorios), así que no las acepté sin leerlas.
-
-[PENDIENTE: qué hizo bien y mal en la construcción, qué corregiste tú y qué te pareció el modelo local en tu equipo]
+- **Planificación:** el agente respetó `AGENTS.md`, preguntó antes de planificar, detectó la contradicción del separador y relacionó cada fase con sus RF y PA. Algunas propuestas iban más allá de la especificación (15 juegos en el CSV, tests con dependencias nuevas, todos los campos del perfil obligatorios) y no las acepté sin leerlas. [REVISA]
+- **Construcción:** [PENDIENTE: qué hizo bien y mal la IA, qué corregí yo, y Big Pickle frente a DeepSeek.]
+- **Modelo local:** [PENDIENTE: qué te pareció `qwen3:8b` en tu equipo (tiempos de la sección 1, calidad) y para qué lo usarías.]
+- **Lo que me llevo:** [PENDIENTE]
 
 ## 8. Enlaces a los vídeos
 
+- Carpeta `U2a1_buceta_clips` (compartida como lector): [PENDIENTE]
 - Clip 1, entorno: https://drive.google.com/file/d/1wVquG3dyi14ZMzdI7fLn0-o_qILaBdKD/view?usp=drive_link
 - Clip 2, plan: https://drive.google.com/file/d/1Y4z-T9Q7ebzDUgRP7h2pUI0noN0_GGo-/view?usp=sharing
-- Clip 3, revisar un cambio: [PENDIENTE]
+- Clip 3, revisión de un cambio: [PENDIENTE]
 - Clip 4, funcionalidad a mano: [PENDIENTE]
-- Clip 5, pruebas en emulador: [PENDIENTE]
+- Clip 5, pruebas: [PENDIENTE]
+- Clip 6, arquitectura: [PENDIENTE]
+
+## Anexo: requisitos del enunciado
+
+| Requisito | Dónde se cumple |
+|---|---|
+| Room: insertar, leer (`Flow`) y borrar | `Videojuego`, `VideojuegoDao` (RF-04 a RF-06) |
+| DataStore | Perfil y `juegos_cargados` (RF-01, RF-03) |
+| Ficheros | Lectura de `res/raw/catalogo.csv` (RF-03) |
+| Dos pantallas o más con navegación | Biblioteca, Perfil y Añadir juego con `NavHost` |
+| Menú desplegable | Plataforma, género y estado (P-02, P-03) |
+| Diálogo de confirmación | Borrar juego (D-01) |
+| Controles con validación | Apartado 7 de la especificación |
+| Arquitectura de los apuntes | Sección 5 |
+| `strings.xml`, modo claro y oscuro | PA-24 y PA-25 |
+| Funcionalidad a mano | Estadísticas por género (sección 4, clip 4) |

@@ -1,13 +1,12 @@
 # Especificación: GameShelf
 
-Autor: María Buceta · Versión: 1.1 · Fecha: 10/12/2026
-
-| Versión | Fecha        | Cambios                                                                                                                                  |
-|---------|--------------|------------------------------------------------------------------------------------------------------------------------------------------|
-| 1.0     | 07/12/2026 | Primera versión                                                                                                                          |
-| 1.1     | 10/12/2026   | Adaptada a la guía: IDs de requisitos, pantallas y pruebas; alcance; validaciones; arquitectura; alta en pantalla propia; perfil con nombre y edad obligatorios; decisiones abiertas cerradas |
-
-| 1.2     | 10/12/2026   | Tras los comentarios del profesor: listas cerradas como `string-array`; RF-07 y RF-08 pasan a opcionales; estadísticas con la biblioteca vacía |
+Autor: María Buceta · Versión: 1.3 · Fecha: 11/12/2026
+| Versión | Fecha      | Cambios |
+|---------|------------|---------|
+| 1.0 | 07/12/2026 | Primera versión. |
+| 1.1 | 10/12/2026 | Adaptada a la guía: IDs de requisitos, pantallas y pruebas; alcance; validaciones; arquitectura; alta en pantalla propia; perfil con nombre y edad obligatorios; decisiones abiertas cerradas. |
+| 1.2 | 10/12/2026 | Tras los comentarios del profesor: listas cerradas como `string-array`; RF-07 y RF-08 pasan a opcionales; estadísticas con la biblioteca vacía. |
+| 1.3 | 11/12/2026 | Se decide no implementar el filtro ni la ordenación (RF-07 y RF-08), para reducir el alcance del proyecto. |
 
 ## 1. Descripción
 
@@ -16,7 +15,8 @@ GameShelf es una app Android para llevar la biblioteca personal de videojuegos: 
 ## 2. Alcance
 
 - Imprescindible: RF-01 a RF-06 y RF-09.
-- Opcional: RF-07 y RF-08 (filtro y orden). Si no se implementan, se quitan de P-01 los chips del filtro y el menú de ordenar, y la lista se muestra ordenada por nombre (A-Z).
+- No se implementan RF-07 y RF-08 (filtro y ordenación), ya que son opcionales.
+- La biblioteca muestra los juegos ordenados por nombre (A-Z).
 
 ## 3. Requisitos funcionales
 
@@ -28,8 +28,8 @@ GameShelf es una app Android para llevar la biblioteca personal de videojuegos: 
 | RF-04 | Mostrar la Biblioteca (P-01): un resumen con el total de juegos y los terminados, y la lista de juegos con nombre, plataforma, género, estado y valoración. | Imprescindible |
 | RF-05 | Añadir un juego en una pantalla propia (P-03) con validación (apartado 7).                                                                        | Imprescindible |
 | RF-06 | Borrar un juego con el icono de papelera de su fila, previa confirmación (D-01).                                                                  | Imprescindible |
-| RF-07 | Filtrar la lista por estado (Todos, Pendiente, Jugando, Terminado, Abandonado). El filtro no se guarda entre sesiones.                            | Opcional |
-| RF-08 | Ordenar la lista por nombre (A-Z), valoración (5→1) o estado (Pendiente → Jugando → Terminado → Abandonado). El criterio elegido se guarda en DataStore y se restaura al abrir la app. | Opcional |
+| RF-07 | Filtrar la lista por estado (Todos, Pendiente, Jugando, Terminado, Abandonado). El filtro no se guarda entre sesiones. | Descartado |
+| RF-08 | Ordenar la lista por nombre (A-Z), valoración (5→1) o estado (Pendiente → Jugando → Terminado → Abandonado). El criterio elegido se guarda en DataStore y se restaura al abrir la app. | Descartado |
 | RF-09 [A MANO] | Mostrar las estadísticas por género en una hoja inferior (P-04): una fila por cada género que tenga juegos, con una barra `Box` proporcional a su número de juegos. | Imprescindible |
 
 RF-09 la programa la autora a mano, sin IA. El agente solo deja en Biblioteca el botón «Estadísticas» y la hoja inferior con un texto provisional.
@@ -49,15 +49,13 @@ RF-09 la programa la autora a mano, sin IA. El agente solo deja en Biblioteca el
 
 ### Listas cerradas
 
-Plataforma, género y estado se definen una sola vez en `res/values/strings.xml` como `string-array` (`plataformas`, `generos`, `estados`). Los desplegables de P-02 y P-03 y la selección múltiple de géneros leen esas listas, y lo que se guarda en Room y en DataStore es el mismo texto de la lista, nunca un texto escrito a mano. «Selecciona…» es un texto aparte y no forma parte de las listas. El orden por estado usa la posición de `estados`. Los valores de `catalogo.csv` deben coincidir exactamente con estas listas.
+Plataforma, género y estado se definen una sola vez en `res/values/strings.xml` como `string-array` (`plataformas`, `generos`, `estados`). Los desplegables de P-02 y P-03 y la selección múltiple de géneros leen esas listas, y lo que se guarda en Room y en DataStore es el mismo texto de la lista, nunca un texto escrito a mano. «Selecciona…» es un texto aparte y no forma parte de las listas. Los valores de `catalogo.csv` deben coincidir exactamente con estas listas.
 
 ### Acceso a datos (DAO)
 
 - Insertar uno o varios juegos (carga del CSV y alta de juego).
 - Leer todos los juegos como `Flow`.
 - Borrar un juego por `id`.
-
-El filtro y el orden se aplican en el ViewModel sobre la lista que llega del `Flow`.
 
 ### Claves de DataStore
 
@@ -67,12 +65,11 @@ El filtro y el orden se aplican en el ViewModel sobre la lista que llega del `Fl
 | `edad`              | `Int`         | Edad del perfil                                                         |
 | `plataforma`        | `String`      | Plataforma habitual del perfil (opcional: si no se elige, no se guarda) |
 | `generos_favoritos` | `Set<String>` | Géneros favoritos del perfil (opcional: puede estar vacío)              |
-| `orden`             | `String`      | Criterio de orden: `nombre`, `valoracion` o `estado`. Si no existe, `nombre` |
 | `juegos_cargados`   | `Boolean`     | `true` cuando el CSV ya se ha insertado en Room                         |
 
 ### Datos calculados (no se guardan)
 
-- Total de juegos y número de juegos terminados (resumen de P-01). Cuentan todos los juegos, aunque haya un filtro activo.
+- Total de juegos y número de juegos terminados (resumen de P-01).
 - Número de juegos por género (RF-09).
 
 ## 5. Persistencia
@@ -81,10 +78,8 @@ El filtro y el orden se aplican en el ViewModel sobre la lista que llega del `Fl
 |----------------------------------------|------------------------|--------------------------------------------------------------------|
 | Videojuegos                            | Room                   | Muchos registros con la misma estructura que hay que consultar y borrar |
 | Perfil (nombre, edad, plataforma, géneros) | DataStore          | Valores sueltos pequeños que deben sobrevivir al cierre de la app  |
-| Orden de la biblioteca                 | DataStore              | Preferencia de una sola elección                                   |
 | `juegos_cargados`                      | DataStore              | Indicador para cargar el CSV una sola vez                          |
 | Catálogo inicial                       | `res/raw/catalogo.csv` | Datos de arranque que vienen con la app, de solo lectura           |
-| Filtro de estado                       | Ningún sitio (estado de la UI) | Se elige de nuevo en cada sesión                           |
 | Estadísticas, resumen                  | Ningún sitio (cálculo) | Se derivan de Room; guardarlos duplicaría datos                    |
 
 ### Ficheros
@@ -107,14 +102,12 @@ Rutas: `biblioteca`, `perfil` y `anadir`. La pantalla inicial es Biblioteca, sal
 
 ### P-01 Biblioteca
 
-- Barra superior con el título, un icono de persona que abre Perfil (P-02) y un icono de ordenar que despliega un menú con tres opciones: Nombre (A-Z), Valoración (5→1) y Estado (RF-08).
+- Barra superior con el título y un icono de persona que abre Perfil (P-02).
 - Resumen: «N juegos · M terminados» (RF-04).
-- Filtro por estado con chips: Todos, Pendiente, Jugando, Terminado, Abandonado (RF-07). Por defecto, Todos.
-- Lista de juegos (RF-04). Cada fila muestra nombre, plataforma, género, estado y valoración, y un icono de papelera que abre D-01 (RF-06).
-- Si no hay ningún juego: el texto «Todavía no hay juegos». Si hay juegos pero el filtro no deja ninguno: «No hay juegos con este estado».
+- Lista de juegos ordenados por nombre (A-Z). Cada fila muestra nombre, plataforma, género, estado y valoración, y un icono de papelera que abre D-01 (RF-04 y RF-06).
+- Si no hay ningún juego: el texto «Todavía no hay juegos».
 - Botón flotante «+» que abre P-03 (RF-05).
 - Botón «Estadísticas» que abre P-04 (RF-09).
-- Orden de desempate: si dos juegos empatan en el criterio elegido (valoración o estado), van por nombre A-Z sin distinguir mayúsculas.
 
 ### P-02 Perfil
 
@@ -177,7 +170,6 @@ Nombres orientativos; no hace falta acertar todos.
 - No se añade ninguna otra dependencia sin permiso expreso; no se deja ninguna sin usar.
 - Todos los textos de la interfaz en `strings.xml`.
 - Se ve bien y es legible en modo claro y en modo oscuro.
-- Los botones de solo icono (papelera, perfil, ordenar, añadir) tienen descripción para accesibilidad.
 - Las operaciones de Room, DataStore y lectura del CSV no bloquean el hilo principal.
 - Código comentado en español.
 - No se crean tests nuevos. La verificación es que `assembleDebug` termina sin errores y que se recorre la tabla del apartado 10 en el emulador.
@@ -200,15 +192,9 @@ Nombres orientativos; no hace falta acertar todos.
 | PA-12 | RF-06         | En D-01 pulsas Cancelar                                               | El juego sigue en la lista                                                      |
 | PA-13 | RF-06         | En D-01 pulsas Borrar                                                 | El juego desaparece y el resumen se actualiza                                   |
 | PA-14 | RF-03, RF-06  | Borras todos los juegos, cierras la app y la reabres                  | La lista sigue vacía (no vuelve el CSV) y se ve «Todavía no hay juegos»         |
-| PA-15 | RF-07         | Eliges un estado en el filtro                                         | Solo se ven los juegos de ese estado                                            |
-| PA-16 | RF-07         | Eliges «Todos»                                                        | Se ven todos los juegos                                                         |
-| PA-17 | RF-07         | Eliges un estado que no tiene ningún juego                            | Se ve «No hay juegos con este estado»; la pantalla no falla                     |
-| PA-18 | RF-08         | Cambias el orden a Valoración, cierras la app y la reabres            | El orden sigue siendo por valoración (5→1)                                      |
-| PA-19 | RF-08         | Ordenas por Estado                                                    | Pendiente, Jugando, Terminado, Abandonado, y por nombre dentro de cada estado   |
-| PA-20 | RF-07, RF-08  | Con un filtro y un orden elegidos, giras el móvil                     | No se pierde ni el filtro ni el orden                                           |
 | PA-21 | RF-09         | Abres la hoja de estadísticas con juegos en la biblioteca             | Una barra por género presente, con tamaño proporcional a su número de juegos    |
 | PA-22 | RF-09         | Abres la hoja de estadísticas sin juegos                              | Se ve «No hay datos para mostrar» y la app no falla                             |
-| PA-23 | RF-04         | Dejas la biblioteca vacía                                             | La pantalla no falla y muestra el mensaje de lista vacía; el resumen es «0 juegos · 0 terminados» |
+| PA-23 | RF-04 | Dejas la biblioteca vacía | La pantalla no falla, muestra «Todavía no hay juegos» y el resumen es «0 juegos · 0 terminados» |
 | PA-24 | RF-04         | Activas el modo oscuro del móvil y recorres todas las pantallas       | Todo se ve legible                                                              |
-| PA-25 | RF-01 a RF-09 | Revisas los textos de la interfaz                                     | Todos vienen de `strings.xml`                                                   |
-| PA-26 | RF-01 a RF-09 | Compilas con `assembleDebug`                                          | Termina sin errores                                                             |
+| PA-25 | RF-01 a RF-06 y RF-09 | Revisas los textos de la interfaz | Todos vienen de `strings.xml` |
+| PA-26 | RF-01 a RF-06 y RF-09 | Compilas con `assembleDebug` | Termina sin errores |
