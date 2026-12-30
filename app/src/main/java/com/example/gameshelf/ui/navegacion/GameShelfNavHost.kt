@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -15,6 +16,9 @@ import androidx.navigation.compose.rememberNavController
 import com.example.gameshelf.GameShelfApplication
 import com.example.gameshelf.R
 import com.example.gameshelf.ui.PantallaProvisional
+import com.example.gameshelf.ui.anadir.AnadirJuegoViewModel
+import com.example.gameshelf.ui.anadir.AnadirJuegoViewModelFactory
+import com.example.gameshelf.ui.anadir.PantallaAnadirJuego
 import com.example.gameshelf.ui.biblioteca.BibliotecaViewModel
 import com.example.gameshelf.ui.biblioteca.BibliotecaViewModelFactory
 import com.example.gameshelf.ui.biblioteca.PantallaBiblioteca
@@ -66,8 +70,30 @@ fun GameShelfNavHost(
         }
 
         composable(Rutas.ANADIR) {
-            PantallaProvisional(
-                titulo = stringResource(R.string.anadir_juego),
+            val contenedor =
+                (LocalContext.current.applicationContext as GameShelfApplication).contenedor
+            val plataformas = stringArrayResource(R.array.plataformas).toList()
+            val generos = stringArrayResource(R.array.generos).toList()
+            val estados = stringArrayResource(R.array.estados).toList()
+            val factoria = remember(contenedor, plataformas, generos, estados) {
+                AnadirJuegoViewModelFactory(
+                    contenedor.juegosRepositorio,
+                    plataformas,
+                    generos,
+                    estados.first()
+                )
+            }
+            val anadirJuegoViewModel: AnadirJuegoViewModel = viewModel(factory = factoria)
+            val uiState by anadirJuegoViewModel.uiState.collectAsStateWithLifecycle()
+
+            PantallaAnadirJuego(
+                uiState = uiState,
+                onNombreCambiar = anadirJuegoViewModel::onNombreCambiar,
+                onPlataformaElegir = anadirJuegoViewModel::onPlataformaElegir,
+                onGeneroElegir = anadirJuegoViewModel::onGeneroElegir,
+                onEstadoElegir = anadirJuegoViewModel::onEstadoElegir,
+                onValoracionElegir = anadirJuegoViewModel::onValoracionElegir,
+                onGuardar = anadirJuegoViewModel::guardar,
                 onVolver = { navController.popBackStack() }
             )
         }

@@ -13,11 +13,51 @@
     <string name="estadisticas">Estadísticas</string>
     <string name="estadisticas_pendientes">Estadísticas pendientes</string>
 
-    <!-- P-02 y P-03 provisionales -->
+    <!-- P-03 Añadir juego -->
+    <string name="campo_nombre_juego">Nombre</string>
+    <string name="campo_plataforma">Plataforma</string>
+    <string name="campo_genero">Género</string>
+    <string name="campo_estado">Estado</string>
+    <string name="campo_valoracion">Valoración</string>
+    <string name="selecciona">Selecciona…</string>
+    <string name="guardar">Guardar</string>
+    <string name="valoracion_estrellas">Valorar con %1$d estrellas</string>
+    <string name="error_nombre_juego">Escribe el nombre del juego</string>
+    <string name="error_plataforma">Elige una plataforma</string>
+    <string name="error_genero">Elige un género</string>
+    <string name="error_valoracion">Elige una valoración</string>
+    <string name="error_guardar_juego">No se pudo guardar el juego. Inténtalo otra vez.</string>
+
+    <!-- P-02 provisional -->
     <string name="perfil_titulo">Perfil</string>
     <string name="volver">Volver</string>
     <string name="pantalla_provisional">Pantalla en construcción</string>
 
     <!-- Valor de la lista cerrada de estados que usa el resumen -->
     <string name="estado_terminado">Terminado</string>
+
+    <!-- Listas cerradas: única fuente de plataformas, géneros y estados (apartado 4) -->
+    <string-array name="plataformas">
+        <item>PC</item>
+        <item>PlayStation</item>
+        <item>Xbox</item>
+        <item>Nintendo Switch</item>
+        <item>Móvil</item>
+    </string-array>
+
+    <string-array name="generos">
+        <item>Acción</item>
+        <item>Aventura</item>
+        <item>RPG</item>
+        <item>Estrategia</item>
+        <item>Deportes</item>
+        <item>Otro</item>
+    </string-array>
+
+    <string-array name="estados">
+        <item>Pendiente</item>
+        <item>Jugando</item>
+        <item>@string/estado_terminado</item>
+        <item>Abandonado</item>
+    </string-array>
 </resources>
