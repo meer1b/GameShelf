@@ -88,25 +88,44 @@ PA-26 se comprueba en todas las fases; PA-24 y PA-25 se cierran al final. Manten
 
 | Fase | Modelo | Commit | Sesión |
 |---|---|---|---|
-| 1 | Big Pickle [REVISA] | `efc9e04` Fase 1: Room, DataStore y AppContainer | `sesiones/session1.md` |
-| 2 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
-| 3 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
+| 1 | Big Pickle | `efc9e04` Fase 1: Room, DataStore y AppContainer | `sesiones/session1.md` |
+| 2 | Big Pickle | `ceabfc0` Fase 2: navegación, Biblioteca en lectura y hoja de estadísticas provisional | `sesiones/session2.md` |
+| 3 | Big Pickle | `6053d21` Fase 3: implementar alta de videojuegos | `sesiones/session3.md` |
 | 4 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
 | 7 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
 | 8 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
 | 9 | A mano, sin IA | [PENDIENTE] | — |
 
-#### Fase 1: Room, DataStore y contenedor
+### Fase 1: Base de datos y repositorios
 
-- **Qué pedí:** en modo Plan, «Adelante con la fase 1. Antes de empezar, dime qué RF y PA cubre. No compiles ni hagas commit, lo haré yo. Ya existe app/src/main/res/raw/catalogo.csv, así que la fase 8 ya no está bloqueada. Cuando termines, dime cómo comprobar que funciona». Después cambié a Build y escribí «Arranca fase 1».
-- **Qué hizo:** añadió KSP, Room y DataStore en `libs.versions.toml` y `app/build.gradle.kts`; creó en `data/` `Videojuego`, `VideojuegoDao`, `GameShelfDatabase`, `JuegosRepositorio` y `PreferenciasRepositorio`, además de `AppContainer` y `GameShelfApplication`; actualizó el manifest y puso en `MainActivity` un texto provisional desde `strings.xml`, cambio que acepté.
-- **Qué revisé en `/diff`:** los seis campos de la entidad, el DAO (insertar, leer con `Flow`, borrar por `id`), las claves de DataStore y los repositorios. Navigation y lifecycle-compose se dejaron para la fase 2, porque aún no se usaban. [CONFIRMA: en esta fase se creó también la clave `orden`, que sobra desde la v1.3; quítala del código.]
-- **Qué falló:** el agente vio que `catalogo.csv` estaba en Windows-1252 y tenía valores fuera de las listas (`Metroidvania`, `Nintendo 64`). Lo pasé a UTF-8 y corregí los valores.
-- **Resultado:** compila. **Capturas:** [PENDIENTE: `/diff` y compilación correcta en `capturas/`].
+- **Qué pedí:** implementar la fase 1, indicando los RF y PA cubiertos. Aclaré que no debía compilar ni hacer commit y que `catalogo.csv` ya existía. Después pasé a Build y escribí «Arranca fase 1».
+- **Qué hizo:** añadió KSP, Room y DataStore; creó la entidad `Videojuego`, el DAO, la base de datos, los repositorios, `AppContainer` y `GameShelfApplication`. También actualizó el manifest y añadió un texto provisional en `MainActivity`.
+- **Qué revisé en `/diff`:** los campos de la entidad, las operaciones del DAO, las claves de DataStore y los repositorios. Dejé Navigation y Lifecycle para la fase 2.
+- **Qué falló:** detectó que `catalogo.csv` estaba en Windows-1252 y contenía valores no válidos (`Metroidvania`, `Nintendo 64`). Lo convertí a UTF-8 y corregí esos valores.
+- **Resultado:** se completó la configuración de Room y DataStore, junto con los repositorios y el contenedor de dependencias. La fase quedó guardada en el commit `efc9e04` y la sesión se exportó como `sesiones/session1.md`.
+- **Capturas:** ![DAO de Room con las operaciones de insertar, leer y borrar](capturas/fase1-room.png)
 
-#### Fases 2, 3, 4, 7 y 8
+### Fase 2: Navegación y Biblioteca
 
-[PENDIENTE: mismo esquema para cada una: qué pedí, qué hizo, qué revisé o deshice, qué falló, resultado y capturas.]
+- **Qué pedí:** crear la navegación entre Biblioteca, Perfil y Añadir juego, dejando estas dos últimas provisionales. Biblioteca debía ser la pantalla inicial y mostrar los juegos en modo lectura, con una hoja de estadísticas provisional.
+- **Qué hizo:** añadió Navigation Compose y Lifecycle; creó `GameShelfNavHost`, `BibliotecaUiState`, `BibliotecaViewModel`, `PantallaBiblioteca`, `HojaEstadisticas` y `PantallaProvisional`.
+- **Qué revisé en `/diff`:** las rutas, la pantalla inicial, la conexión con el repositorio y la lista de juegos. Comprobé que no se adelantasen el borrado ni la carga del CSV. También eliminó las referencias al orden de DataStore, descartadas en la versión 1.3.
+- **Qué quedó pendiente:** Perfil, alta de juegos, borrado, importación del CSV y estadísticas definitivas, para sus fases correspondientes.
+- **Resultado:** se completaron la navegación y la Biblioteca en modo lectura. La fase quedó guardada en el commit `ceabfc0` y la sesión se exportó como `sesiones/session2.md`.
+- **Capturas:** ![Navegación entre las pantallas de GameShelf](capturas/fase2-navegacion.png)
+
+
+### Fase 3: Alta de juegos
+
+- **Qué pedí:** implementar el alta de videojuegos (RF-05), con validación del nombre, plataforma, género y valoración. También pedí que el formulario conservara los datos al girar el dispositivo.
+- **Qué hizo:** creó `AnadirJuegoUiState` para representar el estado del formulario y `AnadirJuegoViewModel` para gestionar los campos, validar los datos y guardar los juegos en Room. También creó el selector desplegable reutilizable `SelectorCerrado` y la pantalla `PantallaAnadirJuego`, y conectó esta última con la navegación.
+- **Qué revisé en `/diff`:** las validaciones de los campos, el guardado en Room, los selectores, las estrellas de valoración, los mensajes de error y la conservación del estado al girar el dispositivo.
+- **Resultado:** la aplicación compila y el alta funciona correctamente. El juego se guarda en Room y permanece al cerrar y volver a abrir la aplicación. También se comprobó que los errores de validación aparecen correctamente y que el formulario conserva los datos al girar el dispositivo.
+- **Capturas:** ![Formulario para añadir un juego](capturas/fase3-alta.png)
+
+
+#### Fases 4, 7 y 8
+
 
 ### 3.3 Problemas y soluciones
 
@@ -167,19 +186,19 @@ Recorridas en el emulador en el clip 5. Dispositivo y versión de Android: [PEND
 | PA-05 | RF-01 | Cerrar, abrir y entrar en Perfil | Muestra los valores guardados | [PENDIENTE] |
 | PA-06 | RF-03, RF-04 | Ver Biblioteca tras el primer perfil | 5 juegos del CSV y resumen correcto | [PENDIENTE] |
 | PA-07 | RF-03 | Cerrar y reabrir | Los juegos siguen y no se duplican | [PENDIENTE] |
-| PA-08 | RF-05 | Añadir un juego válido | Aparece y sigue al reabrir | [PENDIENTE] |
-| PA-09 | RF-05 | Guardar el alta sin rellenar nada | Errores en nombre, plataforma, género y valoración | [PENDIENTE] |
-| PA-10 | RF-05 | Girar con el alta a medias | No se pierde nada | [PENDIENTE] |
+| PA-08 | RF-05 | Añadir un juego válido | Aparece y sigue al reabrir | Correcta |
+| PA-09 | RF-05 | Guardar el alta sin rellenar nada | Errores en nombre, plataforma, género y valoración | Correcta |
+| PA-10 | RF-05 | Girar con el alta a medias | No se pierde nada | Correcta |
 | PA-11 | RF-06 | Pulsar la papelera | D-01 con el nombre del juego | [PENDIENTE] |
 | PA-12 | RF-06 | Cancelar en D-01 | El juego sigue | [PENDIENTE] |
 | PA-13 | RF-06 | Borrar en D-01 | Desaparece y el resumen se actualiza | [PENDIENTE] |
 | PA-14 | RF-03, RF-06 | Borrar todo, cerrar y reabrir | Sigue vacía, «Todavía no hay juegos» | [PENDIENTE] |
 | PA-21 | RF-09 | Estadísticas con juegos | Una barra proporcional por género | [PENDIENTE] |
 | PA-22 | RF-09 | Estadísticas sin juegos | «No hay datos para mostrar», sin fallos | [PENDIENTE] |
-| PA-23 | RF-04 | Biblioteca vacía | «Todavía no hay juegos» y «0 juegos · 0 terminados» | [PENDIENTE] |
-| PA-24 | RF-04 | Modo oscuro en todas las pantallas | Todo legible | [PENDIENTE] |
-| PA-25 | Todos | Revisar los textos | Todos en `strings.xml` | [PENDIENTE] |
-| PA-26 | Todos | `assembleDebug` | Compila sin errores | [PENDIENTE] |
+| PA-23 | RF-04 | Biblioteca vacía | «Todavía no hay juegos» y «0 juegos · 0 terminados» | Correcta |
+| PA-24 | RF-04 | Modo oscuro en todas las pantallas | Todo legible | Correcta |
+| PA-25 | Todos | Revisar los textos | Todos en `strings.xml` | Correcta |
+| PA-26 | Todos | `assembleDebug` | Compila sin errores | Correcta |
 
 PA-15 a PA-20 (filtro y orden) no se hacen: RF-07 y RF-08 se descartaron en la v1.3.
 
@@ -195,7 +214,7 @@ PA-15 a PA-20 (filtro y orden) no se hacen: RF-07 y RF-08 se descartaron en la v
 - Carpeta `U2a1_buceta_clips` (compartida como lector): [PENDIENTE]
 - Clip 1, entorno: https://drive.google.com/file/d/1wVquG3dyi14ZMzdI7fLn0-o_qILaBdKD/view?usp=drive_link
 - Clip 2, plan: https://drive.google.com/file/d/1Y4z-T9Q7ebzDUgRP7h2pUI0noN0_GGo-/view?usp=sharing
-- Clip 3, revisión de un cambio: [PENDIENTE]
+- Clip 3, revisión de un cambio: https://drive.google.com/file/d/1Zr0lajm-QhyaLYWmqksS4vzzowrrvImh/view?usp=sharing 
 - Clip 4, funcionalidad a mano: [PENDIENTE]
 - Clip 5, pruebas: [PENDIENTE]
 - Clip 6, arquitectura: [PENDIENTE]
